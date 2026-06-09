@@ -1,0 +1,3 @@
+-keep class com.pedro.** { *; }
+-keep interface com.pedro.** { *; }
+-dontwarn com.pedro.**

@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <!-- Vista de cámara -->
+    <SurfaceView
+        android:id="@+id/surfaceView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/controlPanel"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Indicador de estado en vivo -->
+    <LinearLayout
+        android:id="@+id/liveIndicator"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="8dp"
+        android:gravity="center_vertical"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="16dp"
+        android:layout_marginStart="16dp">
+
+        <View
+            android:id="@+id/statusIndicator"
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:background="@drawable/circle_gray"
+            android:visibility="invisible" />
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Listo"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:layout_marginStart="6dp" />
+
+    </LinearLayout>
+
+    <!-- Bitrate -->
+    <TextView
+        android:id="@+id/tvBitrate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textColor="#CCFFFFFF"
+        android:textSize="12sp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="16dp" />
+
+    <!-- Botón cambiar cámara (overlay) -->
+    <ImageButton
+        android:id="@+id/btnSwitchCamera"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="@drawable/btn_circle"
+        android:src="@android:drawable/ic_menu_rotate"
+        android:contentDescription="Cambiar cámara"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/controlPanel"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="16dp" />
+
+    <!-- Botón flash (overlay) -->
+    <Button
+        android:id="@+id/btnFlash"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:text="Flash"
+        android:textSize="12sp"
+        android:backgroundTint="#88000000"
+        android:textColor="#FFFFFF"
+        app:layout_constraintEnd_toStartOf="@id/btnSwitchCamera"
+        app:layout_constraintBottom_toTopOf="@id/controlPanel"
+        android:layout_marginEnd="8dp"
+        android:layout_marginBottom="16dp" />
+
+    <!-- Panel de control inferior -->
+    <LinearLayout
+        android:id="@+id/controlPanel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#CC1A1A2E"
+        android:padding="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Presets -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Preset: "
+                android:textColor="#AAAAAA"
+                android:textSize="12sp"
+                android:layout_gravity="center_vertical" />
+
+            <Button
+                android:id="@+id/btnPresetRtmp"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:text="YouTube/Twitch"
+                android:textSize="11sp"
+                android:backgroundTint="#E52D27"
+                android:layout_marginStart="4dp" />
+
+            <Button
+                android:id="@+id/btnPresetRtsp"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:text="RTSP Local"
+                android:textSize="11sp"
+                android:backgroundTint="#1565C0"
+                android:layout_marginStart="8dp" />
+
+        </LinearLayout>
+
+        <!-- URL del servidor -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="URL del servidor (rtmp://...)"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_marginBottom="8dp">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etStreamUrl"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textUri"
+                android:textColor="#FFFFFF"
+                android:text="rtmp://a.rtmp.youtube.com/live2/" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Stream Key -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Stream Key (opcional si va en la URL)"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_marginBottom="12dp">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etStreamKey"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textPassword"
+                android:textColor="#FFFFFF" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Botón principal -->
+        <Button
+            android:id="@+id/btnStream"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="Iniciar Stream"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:backgroundTint="#E52D27" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
